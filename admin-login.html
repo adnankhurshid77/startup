@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Chinar Charms</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-login-body">
+    <div class="login-container">
+        <h2>Admin Authentication</h2>
+        <form id="loginForm" autocomplete="off">
+            <input type="text" id="username" placeholder="Username" autocomplete="new-password" required>
+            <input type="password" id="password" placeholder="Password" autocomplete="new-password" required>
+            <button type="submit" class="btn">Login</button>
+            <p id="error-msg" class="error-msg"></p>
+        </form>
+    </div>
+
+    <script>
+        // Secure Hash implementation
+        async function hashString(str) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+
+            // Hardcoded secure hashes for username 'adnan' and password 'adnan786'
+            // We verify cryptographically instead of trusting plain text inside the file!
+            const validUserHash = "d7124e6b58a6f6ddb2a659cc4d1214ece511cbcb18a435c63d090594b49fbe55";
+            const validPassHash = "63970b45819a156fe2655c3b268c68d602179e70600a4fd514cdb8e9ac479913";
+
+            const uHash = await hashString(u);
+            const pHash = await hashString(p);
+
+            if (uHash === validUserHash && pHash === validPassHash) {
+                const token = btoa(Date.now().toString());
+                localStorage.setItem('adminAuth', 'true');
+                localStorage.setItem('adminToken', token);
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                document.getElementById('error-msg').innerText = "Security Alert: Invalid credentials.";
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | Chinar Charms</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo" style="display:flex; align-items:center;">
+            <img src="assets/logo.webp" alt="Chinar Charms Logo" class="navLogoImg"
+                style="height: 50px; width: auto; max-width: 150px; object-fit: contain; border-radius:4px; margin-right: 10px;">
+            Chinar Charms
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#destinations">Destinations</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="admin-login.html" style="font-size:0.9rem;opacity:0.7">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <div
+        style="padding-top: 150px; text-align: center; max-width:800px; margin:0 auto; padding-left: 20px; padding-right: 20px;">
+        <h2 class="section-title fade-in-up appear" style="margin-bottom:0.5rem;">Authentic Kashmiri Treasures</h2>
+        <p class="fade-in-up appear" style="color:var(--text-light); font-size:1.1rem; margin-bottom: 2rem;">Discover
+            and purchase pure Kashmiri Saffron, exquisite handmade Pashmina clothes, and intricately carved wood &
+            papier-mâché handicrafts directly from local artisans.</p>
+    </div>
+
+    <section class="destinations" style="padding-top: 2rem;">
+        <div class="grid-container" id="marketplaceContainer">
+            <!-- Dynamic loading -->
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Chinar Charms</h3>
+            <p class="dyn-address">Srinagar, Kashmir</p>
+            <p>Email: <span class="dyn-email">adnankhurshidbhat12@gmail.com</span> | Phone: <span
+                    class="dyn-phone">7780998217</span></p>
+            <p class="copyright">&copy; 2026 Chinar Charms. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Chinar Charms</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <h2>Admin Panel</h2>
+            <ul id="sidebar-menu">
+                <li><a data-target="dashboard" class="active">Overview</a></li>
+                <li><a data-target="siteSettings">Site Settings</a></li>
+                <li><a data-target="heroSettings">Hero Slideshow</a></li>
+                <li><a data-target="trips">Manage Trips</a></li>
+                <li><a data-target="bookings">Bookings</a></li>
+                <li><a data-target="marketplace">Marketplace</a></li>
+                <li><a data-target="reviews">Customer Reviews</a></li>
+                <li style="margin-top: 3rem;"><a id="logoutBtn" style="color: #F87171;">Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="dashboard" class="section-card active">
+                <div class="header">
+                    <h2>Overview</h2>
+                </div>
+                <p>Welcome to the Chinar Charms Admin Dashboard.</p>
+                <div style="display: flex; gap: 2rem; margin-top: 2rem;" class="overview-cards">
+                    <div style="background: var(--bg-color); padding: 2rem; border-radius: 8px; flex: 1;">
+                        <h3 id="stat-trips">0</h3>
+                        <p>Total Trips</p>
+                    </div>
+                    <div style="background: var(--bg-color); padding: 2rem; border-radius: 8px; flex: 1;">
+                        <h3 id="stat-bookings">0</h3>
+                        <p>Pending Bookings</p>
+                    </div>
+                    <div style="background: var(--bg-color); padding: 2rem; border-radius: 8px; flex: 1;">
+                        <h3 id="stat-items">0</h3>
+                        <p>Marketplace Items</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Site Settings Section -->
+            <section id="siteSettings" class="section-card">
+                <div class="header">
+                    <h2>Global Settings</h2>
+                </div>
+                <div class="form-container active" style="margin-top: 0; max-width: 100%;">
+                    <h3>Update Website Logo</h3>
+                    <form id="logoForm">
+                        <div style="margin-bottom:1rem;">
+                            <img id="currentLogoPreview" src="assets/logo.webp"
+                                style="height: 60px; max-width:200px; object-fit:contain; border-radius: 4px; background: #eee; padding:5px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Image Upload (Local File)</label>
+                            <input type="file" id="logoImageFile" accept="image/*">
+                            <label style="margin-top:0.5rem;font-size:0.8rem;display:block;">Or Remote Image URL</label>
+                            <input type="text" id="logoImageUrl" placeholder="e.g. https://example.com/logo.png">
+                        </div>
+                        <button type="submit" class="btn btn-success">Update Application Logo</button>
+                    </form>
+
+                    <hr style="margin:2.5rem 0; border:none; border-top:1px solid #ccc;">
+
+                    <h3>Update Content & Text</h3>
+                    <form id="contentForm" style="margin-top:1rem;">
+                        <div class="form-group"><label>Hero Title</label><input type="text" id="cfgHeroTitle"></div>
+                        <div class="form-group"><label>Hero Subtitle</label><textarea id="cfgHeroSub"
+                                style="height:80px;"></textarea></div>
+                        <div class="form-group"><label>About Us Title</label><input type="text" id="cfgAboutTitle">
+                        </div>
+                        <div class="form-group"><label>About Content</label><textarea id="cfgAboutText"
+                                style="height:150px;"></textarea></div>
+                        <div style="display:flex; gap:10px;">
+                            <div class="form-group" style="flex:1;"><label>WhatsApp / Phone</label><input type="text"
+                                    id="cfgPhone"></div>
+                            <div class="form-group" style="flex:1;"><label>Email Address</label><input type="text"
+                                    id="cfgEmail"></div>
+                        </div>
+                        <div class="form-group"><label>Physical Address</label><input type="text" id="cfgAddress"></div>
+                        <button type="submit" class="btn btn-success" style="width:100%;">Save Global Content</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Hero Slideshow Section -->
+            <section id="heroSettings" class="section-card">
+                <div class="header">
+                    <h2>Hero Slideshow</h2>
+                    <button class="btn" id="addHeroBtn">Add Background Image</button>
+                </div>
+                <div class="form-container" id="heroFormContainer">
+                    <h3>Add Hero Slide</h3>
+                    <form id="heroForm">
+                        <div class="form-group">
+                            <label>Image Upload (Local File)</label>
+                            <input type="file" id="heroImageFile" accept="image/*">
+                            <label style="margin-top:0.5rem;font-size:0.8rem;display:block;">Or Remote Image URL</label>
+                            <input type="text" id="heroImage" placeholder="e.g. assets/hero.png">
+                        </div>
+                        <button type="submit" class="btn btn-success">Save Slide</button>
+                        <button type="button" class="btn" id="cancelHeroBtn"
+                            style="background:#6b7280;margin-left:10px;">Cancel</button>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Preview</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="heroTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+
+            <!-- Trips Section -->
+            <section id="trips" class="section-card">
+                <div class="header">
+                    <h2>Manage Trips</h2>
+                    <button class="btn" id="addTripBtn">Add New Trip</button>
+                </div>
+                <div class="form-container" id="tripFormContainer">
+                    <h3>Add Trip</h3>
+                    <form id="tripForm">
+                        <div class="form-group"><label>Title</label><input type="text" id="tripTitle" required></div>
+                        <div class="form-group">
+                            <label>Image Upload (Local File)</label>
+                            <input type="file" id="tripImageFile" accept="image/*">
+                            <label style="margin-top:0.5rem;font-size:0.8rem;display:block;">Or Remote Image URL</label>
+                            <input type="text" id="tripImage" placeholder="e.g. assets/gulmarg.png">
+                        </div>
+                        <div class="form-group"><label>Description</label><textarea id="tripDesc" required></textarea>
+                        </div>
+                        <div class="form-group"><label>Hotels</label><input type="text" id="tripHotels"></div>
+                        <div class="form-group"><label>Max People</label><input type="number" id="tripPeople" required>
+                        </div>
+                        <div class="form-group"><label>Price (₹)</label><input type="number" id="tripPrice" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Save Trip</button>
+                        <button type="button" class="btn" id="cancelTripBtn"
+                            style="background:#6b7280;margin-left:10px;">Cancel</button>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Price</th>
+                                <th>Max People</th>
+                                <th>Hotels</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tripsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings" class="section-card">
+                <div class="header">
+                    <h2>Manage Bookings</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Trip</th>
+                                <th>People</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Marketplace Section -->
+            <section id="marketplace" class="section-card">
+                <div class="header">
+                    <h2>Marketplace</h2>
+                    <button class="btn" id="addItemBtn">Add New Item</button>
+                </div>
+                <div class="form-container" id="itemFormContainer">
+                    <h3>Add Item</h3>
+                    <form id="itemForm">
+                        <div style="display:flex; gap:10px;">
+                            <div class="form-group" style="flex:1;"><label>Item Name</label><input type="text"
+                                    id="itemName" required></div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Category</label>
+                                <select id="itemCategory"
+                                    style="width:100%; padding:0.8rem; border:1px solid #ccc; border-radius:6px;">
+                                    <option value="Clothes">👗 Traditional Clothes (Pashmina/Phiran)</option>
+                                    <option value="Saffron">🌸 Pure Saffron & Spices</option>
+                                    <option value="Handicrafts">🏺 Handicrafts (Wood/Papier-Mâché)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Image Upload (Local File)</label>
+                            <input type="file" id="itemImageFile" accept="image/*">
+                            <label style="margin-top:0.5rem;font-size:0.8rem;display:block;">Or Remote Image URL</label>
+                            <input type="text" id="itemImage" placeholder="e.g. assets/souvenir.png">
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <div class="form-group" style="flex:1;"><label>Price (₹)</label><input type="number"
+                                    id="itemPrice" required></div>
+                            <div class="form-group" style="flex:1;"><label>Stock Quantity</label><input type="number"
+                                    id="itemStock" placeholder="e.g., 5" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Save Item</button>
+                        <button type="button" class="btn" id="cancelItemBtn"
+                            style="background:#6b7280;margin-left:10px;">Cancel</button>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews" class="section-card">
+                <div class="header">
+                    <h2>Customer Reviews</h2>
+                    <button class="btn" id="addReviewBtn">Add New Review</button>
+                </div>
+                <div class="form-container" id="reviewFormContainer">
+                    <h3>Add Review</h3>
+                    <form id="reviewForm">
+                        <div class="form-group"><label>Customer Name</label><input type="text" id="reviewName" required></div>
+                        <div class="form-group">
+                            <label>Reviewer Image (Local File)</label>
+                            <input type="file" id="reviewImageFile" accept="image/*">
+                            <label style="margin-top:0.5rem;font-size:0.8rem;display:block;">Or Remote Image URL</label>
+                            <input type="text" id="reviewImage" placeholder="e.g. assets/avatar.png">
+                        </div>
+                        <div class="form-group"><label>Review Text</label><textarea id="reviewText" required></textarea></div>
+                        <div class="form-group"><label>Rating (Stars 1-5)</label><input type="number" id="reviewStars" min="1" max="5" value="5" required></div>
+                        <button type="submit" class="btn btn-success">Save Review</button>
+                        <button type="button" class="btn" id="cancelReviewBtn" style="background:#6b7280;margin-left:10px;">Cancel</button>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Name</th>
+                                <th>Rating</th>
+                                <th>Text</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="db.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
